@@ -1,0 +1,18 @@
+title = "AgentFleet Secret Scan"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "agentfleet-hostinger-api-token"
+description = "Hostinger API token assigned in JSON or an environment file"
+regex = '''(?i)\bHOSTINGER_API_TOKEN\b["']?\s*[:=]\s*["']?([a-z0-9_-]{40,64})\b'''
+secretGroup = 1
+keywords = ["hostinger_api_token"]
+
+[[allowlists]]
+targetRules = ["generic-api-key"]
+description = "WebCrypto algorithm identifier in the browser guidance example"
+condition = "AND"
+paths = ['''(?:^|[/\\])client-side-encryption\.md$''']
+regexes = ['''^MLKEM768-X25519$''']

@@ -1,0 +1,395 @@
+{
+  "project_name": "AgentFleet",
+  "version": "2.0.0",
+  "active_milestone": "Public release candidate",
+  "language_policy": "English Only in all CLIs, Terminals, and Code Commits",
+  "fleet_pipeline_workflow": [
+    "1. Task Delegation: Issue structured Delegate Prompt (Template 02) to target CLI",
+    "2. Implementation & Local Verification: Target CLI builds code and confirms zero syntax/lint errors",
+    "3. Mandatory Phase Code Review: Submit diffs & metrics for Quality Audit (Template 03) to Claude Code",
+    "4. Architectural Sign-off: Formal [APPROVED] verdict by Claude Code + ADR logging in MEMORY_STORE.md before unlocking next milestone"
+  ],
+  "fleet_agents": [
+    {
+      "id": "orchestrator",
+      "cli_tool": "Claude Code CLI",
+      "active_model": "Claude 5 Opus (Opus Max) / Sonnet 5",
+      "effort_level": "Max Reasoning",
+      "assigned_role": "Master Orchestrator, Staff Architect, Sole Test Authority & Senior Code Reviewer",
+      "status": "Optional local installation",
+      "token_budget_strategy": "Zero Boilerplate Writing - Architecture, Testing & Review Only",
+      "exclusive_ownership_tree": [
+        "test/",
+        "tests/",
+        "quality_gates/"
+      ],
+      "assigned_skills": [
+        "code-architect",
+        "agent-optimizer",
+        "code-reviewer-quality",
+        "devil-advocate-audit",
+        "test-guard",
+        "test-automator"
+      ]
+    },
+    {
+      "id": "codex_algorithmic_engineer",
+      "cli_tool": "Codex CLI / ChatGPT Desktop",
+      "active_model": "GPT-6.2 Soul",
+      "frontier_upgrade_policy": "Auto-bind newest programming-specialized models upon release across OpenAI/Codex, Anthropic/Claude, Google/Gemini, and OpenCode",
+      "invocation_command": "codex",
+      "invocation_command_wsl": "codex",
+      "effort_level": "Deep Algorithmic & Heavy Refactoring Engine",
+      "assigned_role": "Complex Algorithms, Heavy Refactoring, Data Parsers, Mathematical Engines & Specialized Scripts (NO TESTING)",
+      "status": "Optional local installation",
+      "exclusive_ownership_tree": [
+        "scripts/core/",
+        "engines/",
+        "converters/",
+        "parsers/"
+      ],
+      "assigned_skills": [
+        "backend-architect",
+        "performance-optimizer",
+        "debugger"
+      ]
+    },
+    {
+      "id": "opencode_flash_executor",
+      "cli_tool": "OpenCode CLI (GLM Flash)",
+      "active_model": "opencode-go/glm-5.3-flash",
+      "invocation_command": "opencode run -m opencode-go/glm-5.3-flash",
+      "effort_level": "High-Speed Paid Executor (OpenCode Go)",
+      "assigned_role": "Terminal Execution, Build Scripts, Scaffolding, Database Migrations, Repositories & Backend Endpoints (NO TESTING - PRIMARY WORKER A)",
+      "status": "Optional local installation",
+      "concurrency_limit": 1,
+      "concurrency_directive": "Operates as the primary paid fast execution lane. Max 1 instance of GLM 5.3 Flash concurrently.",
+      "exclusive_ownership_tree": [
+        "scripts/terminal/",
+        "scripts/db/",
+        "migrations/",
+        "build/",
+        "infrastructure/"
+      ],
+      "assigned_skills": [
+        "devops-deployer",
+        "offline-sync-db",
+        "backend-architect"
+      ]
+    },
+    {
+      "id": "cline_flash_executor",
+      "cli_tool": "Cline CLI (GLM Flash)",
+      "active_model": "glm-5.3-flash (medium)",
+      "invocation_command": "cline \"[prompt]\"",
+      "effort_level": "Ultra-High Speed & Low-Latency Terminal Execution ($0.00)",
+      "assigned_role": "Fast Terminal Commands, UI Scaffolding & Generation (NO TESTING - PARALLEL WORKER B)",
+      "status": "Optional local installation",
+      "concurrency_directive": "Runs in Act Mode with Auto-approve. Parallel redundancy for Worker A.",
+      "exclusive_ownership_tree": [
+        "Clients/",
+        "web/",
+        "app/ui/"
+      ],
+      "assigned_skills": [
+        "frontend-design-builder"
+      ]
+    },
+    {
+      "id": "opencode_spark_worker",
+      "cli_tool": "OpenCode CLI (Meta Muse Spark 1.3)",
+      "active_model": "opencode-go/muse-spark-1.3-contributor",
+      "free_fallback_model": "opencode/muse-spark-1.3-contributor-free",
+      "invocation_command": "cmd /c \"echo [prompt] | opencode run --pure -m opencode-go/muse-spark-1.3-contributor\"",
+      "effort_level": "Specialized Contributor & Code Scaffolding (100% Tested & Verified)",
+      "assigned_role": "High-Efficiency Code Generation, Secondary Terminal Scaffolding, Parallel Contributor Logic (Worker C)",
+      "status": "Optional local installation",
+      "exclusive_ownership_tree": [
+        "Clients/",
+        "scripts/scaffold/",
+        "tools/"
+      ],
+      "assigned_skills": [
+        "frontend-design-builder",
+        "script-to-mcp-converter"
+      ]
+    },
+    {
+      "id": "opencode_gemini_worker",
+      "cli_tool": "OpenCode CLI (Google Gemini 2.5 Flash)",
+      "active_model": "google/gemini-2.5-flash",
+      "invocation_command": "cmd /c \"echo [prompt] | opencode run --pure -m google/gemini-2.5-flash\"",
+      "effort_level": "Ultra-Fast Multi-Modal Cloud Auxiliary",
+      "assigned_role": "Large Context Parsing, Zero OpenCode-Go Quota Drain Fallback (Worker D)",
+      "status": "Optional local installation",
+      "exclusive_ownership_tree": [
+        "docs/",
+        "Clients/01_Shajan_Containers/05_Analytics_Reports/"
+      ],
+      "assigned_skills": [
+        "docs-fetcher-context",
+        "documentation-expert"
+      ]
+    },
+    {
+      "id": "terminal_ui_engineer",
+      "cli_tool": "Antigravity CLI (agcli)",
+      "active_model": "Gemini 3.8 Flash (High Reasoning)",
+      "effort_level": "Autonomous Code Generation, Terminal Execution & E2E Browser Testing",
+      "assigned_role": "Autonomous Terminal Executor & UI Testing Runner: UI Architecture, Jetpack Compose, Web Views, Domain Logic & Granular Browser E2E Testing via webapp-qa-tester (Packages execution evidence and test matrices for Claude Code final architectural sign-off)",
+      "status": "Optional local installation",
+      "exclusive_ownership_tree": [
+        "Clients/",
+        "tools/",
+        "web/",
+        "app/"
+      ],
+      "assigned_skills": [
+        "frontend-design-builder",
+        "jetpack-compose-ui",
+        "ui-ux-design-lead",
+        "webapp-qa-tester"
+      ]
+    },
+    {
+      "id": "interactive_cockpit",
+      "cli_tool": "Antigravity IDE",
+      "active_model": "Gemini 3.8 Flash (High Reasoning)",
+      "effort_level": "Interactive High Reasoning & Visual Consultation",
+      "assigned_role": "Human-AI Cockpit: Consultation, Visual Inspection, Memory Core, and Manual Prompt Refinement with User BEFORE Fleet Dispatch (NEVER TARGET WITH AUTOMATED CLI DELEGATE PROMPTS)",
+      "status": "Optional local installation",
+      "exclusive_ownership_tree": [
+        ".agents/",
+        ".agents/MEMORY_STORE.md"
+      ],
+      "assigned_skills": [
+        "persistent-memory-engine",
+        "prompt-engineer"
+      ]
+    },
+    {
+      "id": "local_gemini_quad_fleet",
+      "cli_tool": "Antigravity CLI (agy / agcli)",
+      "active_model": "Gemini 3.8 Flash (High Reasoning)",
+      "invocation_command": "agy -p <prompt>",
+      "effort_level": "Massive 2M Context & Flat-Rate Subscription Worker Pool ($0 Token Cost)",
+      "assigned_role": "Run isolated local worker lanes with sequential dispatch and quota failover.",
+      "status": "Optional local installation",
+      "multi_account_architecture": {
+        "enabled": false,
+        "accounts_count": 5,
+        "concurrency_policy": "Launch one worker process at a time on Windows.",
+        "failover_order": [
+          4,
+          5,
+          2
+        ],
+        "runners": {
+          "worker_1": {
+            "profile": "worker-1"
+          },
+          "worker_2": {
+            "profile": "worker-2"
+          },
+          "worker_3": {
+            "profile": "worker-3"
+          },
+          "worker_4": {
+            "profile": "worker-4"
+          },
+          "worker_5": {
+            "profile": "worker-5"
+          }
+        }
+      },
+      "exclusive_ownership_tree": [
+        "Clients/",
+        "web/",
+        "app/ui/",
+        "scripts/scaffold/",
+        "migrations/"
+      ],
+      "assigned_skills": [
+        "frontend-design-builder",
+        "backend-architect",
+        "offline-sync-db",
+        "docs-fetcher-context"
+      ]
+    }
+  ],
+  "context_window_governance": {
+    "hook": "Hook 27",
+    "policy_name": "Context Window Sweet Spot Governance (30,000 - 300,000 tokens)",
+    "sweet_spot_tokens": {
+      "minimum": 30000,
+      "maximum": 300000,
+      "principle": "Peak attention fidelity is confined to the 30k-300k range; never rely on raw 1M/2M context capacity."
+    },
+    "zones": {
+      "green": {
+        "token_range": "< 180,000 tokens (< 60% of sweet spot)",
+        "status": "Safe & Peak Focus",
+        "directive": "Unrestricted development; enforce lean-ctx signatures to maintain low budget."
+      },
+      "yellow": {
+        "token_range": "180,000 - 240,000 tokens (60% - 80%)",
+        "status": "Early Warning",
+        "directive": "Ban full file reads (mode='full'); inspect line ranges and signatures only."
+      },
+      "orange": {
+        "token_range": "240,000 - 300,000 tokens (80% - 100%)",
+        "status": "Pre-Handoff Planning",
+        "directive": "Conclude active micro-task; create clean git commit; record ADR in MEMORY_STORE.md; prepare for session reset."
+      },
+      "red": {
+        "token_range": "> 300,000 tokens (> 100%)",
+        "status": "Degraded Attention Beyond Sweet Spot",
+        "directive": "Mandatory Hook 25 strategic reset; generate resume prompt; execute /clear."
+      }
+    },
+    "telemetry_tools": [
+      "ag-context",
+      "context-advisor",
+      "ag-context -a"
+    ]
+  },
+  "token_conservation_subsystem": {
+    "enabled": true,
+    "principles": [
+      "Divert routine terminal execution, boilerplate generation, and DB migrations to fast, specialized workers (OpenCode GLM 5.3 Flash & Meta Muse Spark).",
+      "Reserve Claude Code CLI (Opus Max) strictly for high-leverage architectural plans, devil's advocate reviews, and the exclusive testing monopoly.",
+      "Prefer concise, structured delegate prompts (Template 02) over repeated full-context prompts.",
+      "Use lean-ctx signatures and chunked reads instead of dumping large files into context.",
+      "Enforce mandatory session reset (Hook 25) upon entering the Red Zone to return immediately to the Green Zone."
+    ],
+    "failover_chain": [
+      "OpenCode Go GLM 5.3 Flash (opencode-go/glm-5.3-flash - Subscribed / Primary Worker A)",
+      "OpenCode Go DeepSeek V4 Flash (opencode-go/deepseek-v4-flash - Subscribed / Algorithmic Worker B)",
+      "OpenCode Meta Muse Spark 1.3 (opencode/muse-spark-1.3-contributor-free - Free / Worker C)",
+      "Google Gemini 2.5 Flash (google/gemini-2.5-flash - Free Tier / Worker D)",
+      "Ollama Local Fallback (qwen2.5-coder:1.5b - 100% Offline)"
+    ],
+    "memory_authority": ".agents/MEMORY_STORE.md"
+  },
+  "fleet_teamwork_preview_workflow": {
+    "hook": "Hook 31",
+    "reverse_engineered_archetype": "Antigravity /teamwork-preview (Al Mustafa REA)",
+    "workspace_directory": ".agents/fleet_teamwork/",
+    "phases": [
+      {
+        "phase": 1,
+        "name": "Discovery & Parallel Survey",
+        "description": "Deconstruct project into architecture contracts, features (F01..Fxx), and milestones (M1..M5)",
+        "dispatched_workers": [
+          {
+            "id": "terminal_ui_engineer",
+            "role": "Explorer Frontend & Assets",
+            "cli": "Antigravity CLI (agcli)",
+            "output": "survey_frontend.md"
+          },
+          {
+            "id": "opencode_flash_executor",
+            "role": "Explorer Backend & DB",
+            "cli": "OpenCode CLI (GLM 5.3 Flash)",
+            "output": "survey_persistence.md"
+          },
+          {
+            "id": "opencode_spark_worker",
+            "role": "Explorer Domain & Compliance",
+            "cli": "OpenCode Spark",
+            "output": "survey_offline_domain.md"
+          }
+        ],
+        "deliverables": [
+          "ORIGINAL_REQUEST.md",
+          "PROJECT.md"
+        ]
+      },
+      {
+        "phase": 2,
+        "name": "Test Infrastructure Specification",
+        "description": "Architect opaque-box test suites and assertion harnesses",
+        "lead": "Claude Code CLI (Opus Max)",
+        "scaffolder": "OpenCode CLI (DeepSeek V4)",
+        "deliverables": [
+          "TEST_INFRA.md",
+          "test_harnesses/"
+        ]
+      },
+      {
+        "phase": 3,
+        "name": "Batched Milestone Implementation",
+        "description": "Construct features iteratively adhering to Max 4 files per batch rule [C-78]",
+        "dispatched_workers": [
+          {
+            "id": "opencode_flash_executor",
+            "role": "Worker Backend & Migrations",
+            "cli": "OpenCode CLI (GLM Flash)",
+            "batch_limit": 4
+          },
+          {
+            "id": "cline_flash_executor",
+            "role": "Worker UI & Presentation",
+            "cli": "Cline CLI (Act Mode)",
+            "batch_limit": 4
+          },
+          {
+            "id": "terminal_ui_engineer",
+            "role": "Worker Terminal Logic",
+            "cli": "Antigravity CLI (agcli)",
+            "batch_limit": 4
+          }
+        ],
+        "deliverable": "handoff.md with 5-section verification"
+      },
+      {
+        "phase": 4,
+        "name": "Adversarial Review & Empirical Stress Gate",
+        "description": "Multi-angle evaluation before Claude Code final audit",
+        "reviewers": [
+          {
+            "id": "algorithmic_engineer",
+            "role": "Reviewer 1 (Architecture & System Boundaries)",
+            "cli": "OpenCode DeepSeek V4"
+          },
+          {
+            "id": "terminal_ui_engineer",
+            "role": "Reviewer 2 (BiDi, RTL, Standards & DOM IDs)",
+            "cli": "Antigravity CLI (agcli)"
+          }
+        ],
+        "challengers": [
+          {
+            "id": "algorithmic_engineer",
+            "role": "Challenger 1 (Data & Boundary Stress Test)",
+            "cli": "OpenCode DeepSeek V4"
+          },
+          {
+            "id": "terminal_ui_engineer",
+            "role": "Challenger 2 (Browser E2E QA Test - $0)",
+            "cli": "agcli + webapp-qa-tester"
+          }
+        ]
+      },
+      {
+        "phase": 5,
+        "name": "Forensic Integrity Audit & Testing Monopoly Sign-Off",
+        "description": "Run official unit/integration test suites, verify real byte sizes, and grant formal [APPROVED] verdict",
+        "sole_authority": "Claude Code CLI (Opus Max)",
+        "deliverables": [
+          "GATE_STATUS.md",
+          "MEMORY_STORE.md ADR Entry"
+        ]
+      }
+    ]
+  },
+  "governing_constraints": [
+    "Zero-Cost / Subscribed-Only Invariant: Strictly restrict all OpenCode operations exclusively to models included in the user's active OpenCode Go subscription (opencode-go/glm-5.3-flash, opencode-go/deepseek-v4-flash, opencode-go/muse-spark-1.3-contributor), completely free models (opencode/muse-spark-1.3-contributor-free), or Google free tier. Absolutely NEVER trigger pay-per-token API charges or drain external balance.",
+    "Strictly adhere to Clean Architecture boundaries across all three agency pillars.",
+    "Quarantine Perimeter: Strictly NEVER touch Visa/, Digital persona/, or root personal PDFs.",
+    "Testing Monopoly: Strictly NO agent other than Claude Code CLI is permitted to execute tests or issue test sign-offs.",
+    "Rule 50: Use Western Arabic numerals (0-9) exclusively in technical and client documents; never assume unconfirmed prices.",
+    "Rule 51: Ensure templates in Clients/_Agency_Templates/ remain 100% clean and generic.",
+    "English-only communication in all terminal chats, logs, commits, and delegate prompts."
+  ]
+}

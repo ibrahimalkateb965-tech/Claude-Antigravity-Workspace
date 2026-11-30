@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "suite": {
+      "command": "python",
+      "args": [
+        "<WORKSPACE_ROOT>/plugins/construction-engineering-suite/mcp/server.py"
+      ]
+    }
+  }
+}

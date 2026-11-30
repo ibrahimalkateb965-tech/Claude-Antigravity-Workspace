@@ -1,0 +1,36 @@
+{
+  "plugins": {
+    "android-cli-plugin": {
+      "enabled": false
+    },
+    "arabic-docx-builder": {
+      "enabled": false
+    },
+    "chrome-devtools-plugin": {
+      "enabled": false
+    },
+    "construction-engineering-suite": {
+      "enabled": false
+    },
+    "global-memory-sync": {
+      "enabled": false
+    },
+    "google-antigravity-sdk": {
+      "enabled": false
+    },
+    "lean-ctx": {
+      "enabled": false
+    },
+    "modern-web-guidance-plugin": {
+      "enabled": false
+    },
+    "science": {
+      "enabled": false
+    }
+  },
+  "sidecars": {},
+  "userSettings": {
+    "enableTerminalSandbox": true,
+    "remoteControlEnabled": false
+  }
+}

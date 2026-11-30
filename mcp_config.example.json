@@ -1,0 +1,37 @@
+{
+  "mcpServers": {
+    "GlobalMemorySync": {
+      "command": "python",
+      "args": [
+        "<WORKSPACE_ROOT>/plugins/global-memory-sync/mcp_global_memory_server.py"
+      ]
+    },
+    "construction-engineering-suite": {
+      "command": "python",
+      "args": [
+        "<WORKSPACE_ROOT>/plugins/construction-engineering-suite/mcp/server.py"
+      ],
+      "disabledTools": []
+    },
+    "hostinger": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "hostinger-api-mcp"
+      ],
+      "env": {
+        "HOSTINGER_API_TOKEN": "<HOSTINGER_API_TOKEN>"
+      }
+    },
+    "github-mcp-server": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-github"
+      ],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "<GITHUB_PERSONAL_ACCESS_TOKEN>"
+      }
+    }
+  }
+}

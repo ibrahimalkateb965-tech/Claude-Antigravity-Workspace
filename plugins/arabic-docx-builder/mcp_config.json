@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "builder": {
+      "command": "python",
+      "args": [
+        "<WORKSPACE_ROOT>/plugins/arabic-docx-builder/mcp/server.py"
+      ]
+    }
+  }
+}
